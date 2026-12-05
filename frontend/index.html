@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>Expense<span>Track</span></h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#transactions">Transactions</a>
+            <a href="#add-expense">Add Expense</a>
+        </nav>
+
+        <p class="sidebar-footer">Personal Finance Manager</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your expense overview.</p>
+            </div>
+
+            <button id="addButton">+ Add Expense</button>
+        </header>
+
+        <section class="summary">
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpenses">₹0</h2>
+            </div>
+
+            <div class="card">
+                <p>This Month</p>
+                <h2 id="monthlyExpenses">₹0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Transactions</p>
+                <h2 id="transactionCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <h2>Category-wise Spending</h2>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h2>Recent Transactions</h2>
+
+                <div id="transactionList"></div>
+            </div>
+
+        </section>
+
+        <section class="panel" id="transactions">
+            <h2>All Transactions</h2>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Payment</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="expenseTable"></tbody>
+            </table>
+        </section>
+
+        <section class="panel" id="add-expense">
+            <h2>Add New Expense</h2>
+
+            <form id="expenseForm">
+
+                <input type="number" id="amount"
+                       placeholder="Amount (₹)" min="0.01"
+                       step="0.01" required>
+
+                <input type="text" id="description"
+                       placeholder="Description" required>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Shopping</option>
+                    <option>Education</option>
+                    <option>Entertainment</option>
+                    <option>Bills</option>
+                    <option>Healthcare</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="date" id="date" required>
+
+                <select id="payment" required>
+                    <option value="">Payment Method</option>
+                    <option>UPI</option>
+                    <option>Cash</option>
+                    <option>Card</option>
+                </select>
+
+                <button type="submit">Save Expense</button>
+
+            </form>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
